@@ -1,0 +1,12 @@
+# Build files
+build/
+install/
+log/
+
+# ROS 2 specific
+*.pyc
+__pycache__/
+
+# System
+.DS_Store
+.vscode/
