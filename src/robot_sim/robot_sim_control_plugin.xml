@@ -1,0 +1,9 @@
+<library path="robot_sim">
+  <class name="robot_sim/RobotSimControl"
+         type="robot_sim::RobotSimControl"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Hardware interface for the Robot SIM.
+    </description>
+  </class>
+</library>

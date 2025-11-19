@@ -1,0 +1,9 @@
+<library path="robot_node">
+  <class name="robot_node/RobotControlSystem"
+         type="robot_node::RobotControlSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      A ros2_control hardware interface for the custom robot.
+    </description>
+  </class>
+</library>

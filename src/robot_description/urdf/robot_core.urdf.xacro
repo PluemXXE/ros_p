@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+
+    <!-- 2. Include ไฟล์ที่ใช้ร่วมกันทั้งสองโหมด -->
+    <xacro:include filename="Assembly_robot.xacro"/>
+    <xacro:include filename="ros_controller.xacro"/>
+
+    <xacro:my_robot name="MyRobotHardware" prefix="" hardware_plugin="robot_node/RobotControlSystem" />
+
+</robot>

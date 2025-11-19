@@ -1,0 +1,312 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  
+  <!-- <link name ="base_footprint">
+  </link> -->
+  
+  <link name="base_link">
+    <inertial>
+      <origin
+        xyz="-1.6931E-06 5.0976E-09 0.04811"
+        rpy="0 0 0" />
+      <mass
+        value="0.29052" />
+      <inertia
+        ixx="0.00040357"
+        ixy="1.0694E-10"
+        ixz="1.4319E-08"
+        iyy="0.00054455"
+        iyz="1.1364E-18"
+        izz="0.00093043" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/base_link.STL" />
+      </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material> -->
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <!-- <joint name="base_link_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.007" rpy="0 0 0"/>
+  </joint> -->
+
+  <link name="Left_Link">
+    <inertial>
+      <origin
+        xyz="-4.991E-13 -8.9623E-13 0.0008812"
+        rpy="0 0 0" />
+      <mass
+        value="0.11891" />
+      <inertia
+        ixx="3.7924E-05"
+        ixy="-1.559E-09"
+        ixz="4.0474E-16"
+        iyy="3.7922E-05"
+        iyz="7.1884E-16"
+        izz="6.2407E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Left_Link.STL" />
+      </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material> -->
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Left_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="Left_Joint" type="continuous">
+      <origin xyz="0 0.0897000000000001 0.0204999999999997" rpy="1.5707963267949 0 3.14159265358979" />
+      <parent link="base_link" />
+      <child link="Left_Link" />
+      <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="Right_Link">
+    <inertial>
+      <origin xyz="-3.9242E-15 -1.0258E-12 -0.0008812" rpy="0 0 0" />
+      <mass value="0.11891" />
+      <inertia
+        ixx="3.7925E-05"
+        ixy="3.4882E-18"
+        ixz="8.8694E-19"
+        iyy="3.7921E-05"
+        iyz="-8.2477E-16"
+        izz="6.2407E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Right_Link.STL" />
+      </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material> -->
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Right_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Right_Joint" type="continuous">
+      <origin xyz="0 -0.0897000000000001 0.0204999999999997" rpy="1.5707963267949 0 3.14159265358979" />
+      <parent link="base_link" />
+      <child link="Right_Link" />
+      <axis xyz="0 0 1" />
+  </joint>
+
+
+  <link name="Front_Caster_Link">
+    <inertial>
+      <origin
+        xyz="-2.7756E-17 -4.9404E-18 0.0042903"
+        rpy="0 0 0" />
+      <mass
+        value="0.0023055" />
+      <inertia
+        ixx="6.7105E-08"
+        ixy="-5.3883E-23"
+        ixz="-1.6576E-22"
+        iyy="4.9937E-08"
+        iyz="1.3849E-25"
+        izz="8.319E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find robot_description)/meshes/Front_Caster_Link.STL" />
+      </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material> -->
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Front_Caster_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Front_Caster_Joint" type="fixed">
+      <origin xyz="0.0830000000000001 0 -0.00699999999999913" rpy="0 0 0" />
+      <parent link="base_link" />
+      <child link="Front_Caster_Link" />
+      <axis xyz="0 0 0" />
+  </joint>
+
+
+  <link name="Rear_Caster_Link">
+      <inertial>
+        <origin xyz="-1.3878E-17 4.0304E-18 0.0042903" rpy="0 0 0" />
+        <mass value="0.0023055" />
+        <inertia
+          ixx="6.7105E-08"
+          ixy="-5.3456E-23"
+          ixz="-1.656E-22"
+          iyy="4.9937E-08"
+          iyz="9.7982E-25"
+          izz="8.319E-08" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://$(find robot_description)/meshes/Rear_Caster_Link.STL" />
+        </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material> -->
+      </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find robot_description)/meshes/Rear_Caster_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Rear_Caster_Joint" type="fixed">
+      <origin xyz="-0.0829999999999999 0 -0.00700000000000087" rpy="0 0 0" />
+      <parent link="base_link" />
+      <child link="Rear_Caster_Link" />
+      <axis xyz="0 0 0" />
+  </joint>
+
+
+  <link name="Lidar">
+    <inertial>
+      <origin
+        xyz="-0.010633 0.0016711 -0.018432"
+        rpy="0 0 0" />
+      <mass
+        value="0.073082" />
+      <inertia
+        ixx="1.958E-05"
+        ixy="-1.0407E-07"
+        ixz="4.2835E-07"
+        iyy="2.4126E-05"
+        iyz="-9.387E-09"
+        izz="4.1419E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Lidar.STL" />
+      </geometry>
+      <!-- <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material> -->
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find robot_description)/meshes/Lidar.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Lidar_Joint"
+    type="fixed">
+    <origin
+      xyz="-0.0014275 -0.0011382 0.16817"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Lidar" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <!-- <link name="laser">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.01" radius="0.03"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+  </link> -->
+
+  <!-- <joint name="laser_joint" type="fixed">
+    <origin xyz="0.17 0 0.12" rpy="0 0 3.136"/>
+    <parent link="base_link"/>
+    <child link="laser"/>
+  </joint> -->
+
+  <gazebo reference="Left_Joint">   
+      <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="Right_Joint">   
+      <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="Front_Caster_Link">  
+    <material>Gazebo/Grey</material>
+    <mu1>1.0</mu1>    <!-- แรงเสียดทานด้านข้าง: ตั้งให้สูง เพื่อไม่ให้ไถลออกด้านข้างง่ายๆ -->
+    <mu2>0.001</mu2>  <!-- แรงเสียดทานในการหมุน: ตั้งให้น้อยมากๆ เพื่อให้ล้อหมุนได้เกือบจะอิสระ -->
+  </gazebo>
+
+<gazebo reference="Rear_Caster_Link">   
+    <material>Gazebo/Grey</material>
+    <mu1>1.0</mu1>
+    <mu2>0.001</mu2>
+</gazebo>
+
+</robot>

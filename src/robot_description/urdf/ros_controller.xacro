@@ -1,0 +1,27 @@
+<!-- ไฟล์: robot_description/urdf/ros2_control.xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="my_robot" params="name prefix hardware_plugin">
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>robot_node/RobotControlSystem</plugin>
+        <!-- เพิ่ม param สำหรับ Serial Port ที่นี่ -->
+        <param name="port_name">/dev/ttyACM0</param> 
+        <param name="baud_rate">115200</param>
+        <param name="counts_per_revolution">4096</param>
+      </hardware>
+
+      <joint name="${prefix}Left_Joint">
+        <command_interface name="velocity"/>
+         <state_interface name="position"/>
+         <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}Right_Joint">
+        <command_interface name="velocity"/>
+         <state_interface name="position"/>
+         <state_interface name="velocity"/>
+      </joint>
+      
+    </ros2_control>
+  </xacro:macro>
+</robot>

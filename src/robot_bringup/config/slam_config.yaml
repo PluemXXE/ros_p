@@ -1,0 +1,44 @@
+slam_toolbox:
+  ros__parameters:
+    # Frame IDs - ต้องตรงกับ URDF ของคุณ
+    map_frame: map
+    odom_frame: odom  
+    base_frame: base_link
+    
+    # Topic Settings
+    scan_topic: /scan
+    odom_topic: /odom  # จาก diff_drive_controller
+    
+    # RPLidar A1 Settings
+    scan_header_frame_id: "Lidar"  # ต้องตรงกับ frame_id ของ lidar ใน URDF
+    
+    # Map Settings
+    resolution: 0.05
+    max_laser_range: 10.0
+    
+    # SLAM Mode
+    mode: "mapping"
+    
+    # Performance Settings
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.05
+    minimum_travel_heading: 0.1
+        # ใช้ TF แทน odometry topic
+    use_odom: false
+    use_tf_scan: true
+    use_tf_pose: true
+    
+    # Performance Settings
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.05
+    minimum_travel_heading: 0.1
+    
+    # Loop Closure
+    loop_closure_search_distance: 5.0
+    loop_closure_minimum_chain_size: 3
+    # Loop Closure
+    loop_closure_search_distance: 5.0
+    loop_closure_minimum_chain_size: 3
+    

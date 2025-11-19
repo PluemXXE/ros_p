@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="RobotSim">
+
+    <!-- 
+      ส่วนที่ 1: โหลดโมเดลหุ่นยนต์ (link, joint, visual, etc.)
+      เราจะสมมติว่าไฟล์นี้ไม่มี macro ชื่อ my_robot 
+      แต่ถ้ามี ก็เรียกใช้ได้เลยตามปกติ 
+    -->
+    <xacro:include filename="Assembly_robot.xacro" />
+    <!-- 
+      ถ้าใน Assembly_robot.xacro มี macro ที่ใช้สร้าง link/joint ของหุ่นยนต์
+      คุณก็สามารถเรียกใช้ได้ตรงนี้ เช่น:
+      <xacro:create_robot_model prefix=""/> 
+      (ชื่อ macro ต้องตรงกับที่นิยามไว้ในไฟล์นั้น)
+    -->
+
+
+    <!-- 
+      ส่วนที่ 2: โหลดการตั้งค่าของ ros2_control สำหรับการจำลอง
+      ไฟล์ sim_controller.xacro จะใส่ tag <ros2_control> เข้ามาโดยตรง
+      โดยไม่ต้องใช้ macro ใดๆ
+    -->
+    <xacro:include filename="sim_controller.xacro" />
+
+</robot>
